@@ -13,9 +13,9 @@ const AboutHero = () => {
 				<h1 className="text-2xl md:text-3xl lg:text-4xl font-bold">About Me</h1>
 				<p className="text-muted-foreground text-base md:text-lg max-w-2xl">
 					Full-Stack / Backend Engineer with 3 years of professional experience building payment system integrations,
-					banking applications, and RESTful APIs in Node.js, TypeScript, and C#. Completed the Cloud Computing Technologies
-					certificate at George Brown College (AWS, Azure coursework), with hands-on experience in Docker containerization,
-					PostgreSQL/MSSQL optimization, and production deployment. Experienced in Agile/Scrum environments. Legally entitled to work in Canada — currently targeting Backend or Full-Stack
+					banking applications, and RESTful APIs in Node.js, TypeScript, and C#. Holds Ontario College Graduate Certificates in Cloud
+					Computing Technologies and Mobile Application Development from George Brown College, with coursework in AWS and
+					Azure and hands-on experience in Docker containerization, PostgreSQL/MSSQL optimization, and production deployment. Experienced in Agile/Scrum environments. Legally entitled to work in Canada — currently targeting Backend or Full-Stack
 					Engineering roles in the Greater Toronto Area.
 				</p>
 				<a href="/resume/Jeremy_Tsai_202612.pdf" download="Jeremy_Tsai_202612.pdf">

@@ -15,10 +15,9 @@ export const experiences = [
 		company: "T&T Supermarket",
 		period: "September 2025 – March 2026",
 		location: "Toronto, ON",
-		badges: ["Order Fulfillment", "Logistics", "Cloud Certifications"],
+		badges: ["Order Fulfillment", "Logistics", "Teamwork"],
 		responsibilities: [
-			"Picked and packed online grocery orders against tight delivery windows in a fast-paced, team-based environment.",
-			"Completed Cloud Computing Technologies certificate (Azure, AWS) part-time during this period."
+			"Picked and packed online grocery orders against tight delivery windows in a fast-paced, team-based environment."
 		]
 	},
 	{

@@ -7,7 +7,7 @@ export const metadata: Metadata = {
     template: SITE_TITLE_TEMPLATE,
   },
   description:
-    "About Jeremy Tsai — Full-Stack / Backend Engineer with 3+ years of professional experience in payment integrations, banking applications, and RESTful APIs, cloud-certified in AWS and Azure.",
+    "About Jeremy Tsai — Full-Stack / Backend Engineer with 3+ years of professional experience in payment integrations, banking applications, and RESTful APIs, with Ontario College Graduate Certificates in Cloud Computing Technologies and Mobile Application Development from George Brown College.",
   alternates: {
     canonical: "/about",
   },
