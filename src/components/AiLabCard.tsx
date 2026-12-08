@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { ArrowRight, ArrowUpRight, Check, Mail } from "lucide-react";
+import { ArrowDown, ArrowRight, ArrowUpRight, Check, Mail } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
@@ -14,14 +14,19 @@ const Visual = ({ item }: { item: AiLabItem }) => {
     );
   }
   return (
-    <div className="flex aspect-video flex-col items-center justify-center gap-6 rounded-lg border bg-muted/40 p-6">
-      <Mail className="h-10 w-10 text-primary" aria-hidden="true" />
+    <div className="flex flex-col items-center justify-center gap-5 rounded-lg border bg-muted/40 px-4 py-8 sm:aspect-video sm:p-6">
+      <Mail className="h-9 w-9 text-primary" aria-hidden="true" />
       {item.flow && (
-        <ol className="flex flex-wrap items-center justify-center gap-2 text-sm font-medium">
+        <ol className="flex flex-col items-center gap-2 text-sm font-medium sm:flex-row sm:flex-wrap sm:justify-center">
           {item.flow.map((step, i) => (
-            <li key={step} className="flex items-center gap-2">
-              <span className="rounded-full border bg-background px-3 py-1">{step}</span>
-              {i < item.flow!.length - 1 && <ArrowRight className="h-4 w-4 text-muted-foreground" aria-hidden="true" />}
+            <li key={step} className="flex flex-col items-center gap-2 sm:flex-row">
+              <span className="rounded-full border bg-background px-3 py-1 text-center">{step}</span>
+              {i < item.flow!.length - 1 && (
+                <>
+                  <ArrowDown className="h-4 w-4 text-muted-foreground sm:hidden" aria-hidden="true" />
+                  <ArrowRight className="hidden h-4 w-4 text-muted-foreground sm:block" aria-hidden="true" />
+                </>
+              )}
             </li>
           ))}
         </ol>
@@ -31,7 +36,7 @@ const Visual = ({ item }: { item: AiLabItem }) => {
 };
 
 const CtaButton = ({ item }: { item: AiLabItem }) => (
-  <a href={item.url} target="_blank" rel="noopener noreferrer">
+  <a href={item.url} target="_blank" rel="noopener noreferrer" className="block sm:inline-block">
     <Button className="min-h-[44px] w-full sm:w-auto">
       {item.ctaLabel}
       <ArrowUpRight className="h-4 w-4" />
@@ -49,15 +54,17 @@ const Tools = ({ tools }: { tools: string[] }) => (
 
 /** Large two-column block for the featured item. */
 export const AiLabFeatured = ({ item }: { item: AiLabItem }) => (
-  <Card className="overflow-hidden">
-    <div className="grid gap-6 p-4 md:p-8 lg:grid-cols-2 lg:gap-10">
-      <Visual item={item} />
-      <div className="flex flex-col gap-4">
+  <Card className="overflow-hidden py-0">
+    <div className="grid min-w-0 grid-cols-1 gap-6 p-4 sm:p-6 md:p-8 lg:grid-cols-2 lg:gap-10">
+      <div className="min-w-0">
+        <Visual item={item} />
+      </div>
+      <div className="flex min-w-0 flex-col gap-4">
         <span className="w-fit rounded-full bg-primary px-2.5 py-0.5 text-xs font-semibold text-primary-foreground">
           Featured
         </span>
         <h2 className="text-2xl font-bold md:text-3xl">{item.title}</h2>
-        <p className="text-lg text-muted-foreground">{item.tagline}</p>
+        <p className="text-base text-muted-foreground md:text-lg">{item.tagline}</p>
         <p className="text-sm leading-relaxed md:text-base">{item.description}</p>
         <ul className="space-y-2 text-sm">
           {item.highlights.map((h) => (
