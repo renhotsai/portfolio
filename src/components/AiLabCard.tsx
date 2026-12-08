@@ -6,6 +6,20 @@ import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle }
 import type { AiLabItem } from "@/data/ai-lab";
 
 const Visual = ({ item }: { item: AiLabItem }) => {
+  if (item.imageUrl && item.imageSize) {
+    return (
+      <div className="flex justify-center overflow-hidden rounded-lg border bg-black">
+        <Image
+          src={item.imageUrl}
+          alt={`${item.title} screenshot`}
+          width={item.imageSize.width}
+          height={item.imageSize.height}
+          sizes="(max-width: 640px) 100vw, 420px"
+          className="h-auto max-h-[460px] w-full max-w-[420px] object-cover object-top lg:max-h-none"
+        />
+      </div>
+    );
+  }
   if (item.imageUrl) {
     return (
       <div className="relative aspect-video overflow-hidden rounded-lg border">

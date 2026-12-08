@@ -11,6 +11,8 @@ export interface AiLabItem {
   url: string;
   ctaLabel: string;
   imageUrl?: string;
+  /** Intrinsic size of imageUrl, so a portrait screenshot keeps its shape. */
+  imageSize?: { width: number; height: number };
   featured?: boolean;
 }
 
@@ -33,6 +35,8 @@ export const aiLabItems: AiLabItem[] = [
     tools: ["Claude", "Gmail", "Notion", "Scheduled agent"],
     url: "https://claude.ai/artifact/QDNbm4mjYS2CdThR5pDYHK",
     ctaLabel: "View live dashboard",
+    imageUrl: "/Images/mailroom-0.png",
+    imageSize: { width: 780, height: 1345 },
     featured: true,
   },
 ];
