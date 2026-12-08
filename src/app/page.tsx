@@ -48,7 +48,7 @@ export default function Home() {
                 Learn About Me
               </Button>
             </Link>
-            <a href="/resume/Jeremy_Tsai_202606.pdf" download="Jeremy_Tsai_202606.pdf" className="w-full sm:w-auto">
+            <a href="/resume/Jeremy_Tsai_202612.pdf" download="Jeremy_Tsai_202612.pdf" className="w-full sm:w-auto">
               <Button size="lg" variant="outline" className="w-full min-h-[48px] text-base">
                 Download Resume
               </Button>

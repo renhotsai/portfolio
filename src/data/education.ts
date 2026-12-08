@@ -6,7 +6,7 @@ export const education = [
 		period: "September 2024 – August 2025",
 		location: "Casa Loma Campus, Toronto, ON",
 		details: [
-			"Coursework: Microsoft 365, Azure, AWS — architecting and deploying cloud-native solutions.",
+			"Coursework: Azure, AWS, Microsoft 365 — architecting and deploying cloud-native solutions; Infrastructure-as-Code with ARM templates and Bicep.",
 			"Applied Claude Code in cloud lab projects to accelerate IaC scripting (ARM templates, Bicep) and troubleshoot deployments."
 		]
 	},
@@ -28,7 +28,7 @@ export const education = [
 		period: "September 2011 – June 2015",
 		location: "Taichung, Taiwan",
 		details: [
-			"Fundamentals of C++ programming and object-oriented concepts; Android application development; electronic circuits and circuit analysis."
+			"Coursework: C++ programming and object-oriented concepts, Android application development, electronic circuits and circuit analysis."
 		]
 	}
 ];
