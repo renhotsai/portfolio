@@ -16,6 +16,7 @@ import {
   ChevronDown,
   ChevronRight,
   Download,
+  Sparkles,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
@@ -88,6 +89,20 @@ const MobileSidebar = () => {
               >
                 <FolderOpen className="h-4 w-4" />
                 Projects
+              </Link>
+
+              {/* AI Lab */}
+              <Link
+                href="/ai"
+                onClick={closeSidebar}
+                className={`flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors ${
+                  isActive("/ai")
+                    ? "bg-primary text-primary-foreground"
+                    : "hover:bg-muted/50 text-muted-foreground hover:text-foreground"
+                }`}
+              >
+                <Sparkles className="h-4 w-4" />
+                AI Lab
               </Link>
 
               {/* About Section */}

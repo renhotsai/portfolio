@@ -12,6 +12,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/about/certificates",
     "/about/pipeline",
     "/projects",
+    "/ai",
     "/contact",
   ];
 
