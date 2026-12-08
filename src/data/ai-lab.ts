@@ -39,4 +39,24 @@ export const aiLabItems: AiLabItem[] = [
     imageSize: { width: 780, height: 1345 },
     featured: true,
   },
+  {
+    id: "job-search-pipeline",
+    title: "Job Search Pipeline",
+    tagline: "Scheduled AI agents that find, score and tailor applications for my job search.",
+    description:
+      "Every morning and evening (Toronto time), a Claude agent scans new postings and job-alert emails, scores each role against my background with a weighted A to G rubric, and checks for fake or stale listings. Roles that score 4.0 out of 5 or higher get a resume and cover letter tailored to that posting. The public board is a read-only, live copy of the real pipeline: notes, documents and finished applications stay private.",
+    highlights: [
+      "Runs twice a day on a schedule, with no manual step",
+      "Weighted match score out of 5, only 4.0 and up makes the board",
+      "Tailored resume and cover letter for each strong match, with ATS keyword rate",
+      "Each role moves along a track: matched, applied, screen, interview, offer",
+      "Public board syncs from the private tracker after every run",
+    ],
+    tools: ["Claude", "Scheduled agents", "Artifacts", "Job board connectors"],
+    url: "https://claude.ai/artifact/66JfLgZawfUAfKqpK8SqBE",
+    ctaLabel: "View live board",
+    imageUrl: "/Images/job-pipeline-0.png",
+    imageSize: { width: 780, height: 1344 },
+    featured: true,
+  },
 ];
