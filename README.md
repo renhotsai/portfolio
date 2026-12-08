@@ -29,7 +29,7 @@ This portfolio highlights my 5+ years of coding experience, including 3+ years o
 
 This portfolio features 8 comprehensive projects including:
 
-- **Ace My Career**: Enterprise-scale job search platform with AWS hybrid architecture
+- **Ace My Career**: Job search platform with AWS hybrid architecture
 - **Festival**: Event management platform with ticket booking system
 - **BookBond**: Social platform for book enthusiasts built with React Native
 - **Car Rent Application**: Mobile app with Firebase integration

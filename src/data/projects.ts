@@ -91,10 +91,10 @@ export const projectsData: Record<string, ProjectDetail> = {
   "fly-panner": {
     id: "fly-panner",
     featured: true,
-    title: "Fly Panner - Flexible Flight Search & Weekly Price Alerts",
-    description: "Born from a personal frustration of manually checking flight prices day after day, Fly Panner lets you define a flexible date range, instantly scans every date combination via Duffel Air API, and subscribes you to weekly email alerts. Grown to 200+ users — built AI-first with Claude Code, backed by PostgreSQL and Resend.",
-    longDescription: "Fly Panner started from a real problem: I was planning a trip and needed to find the cheapest flights, but manually browsing each date one by one was exhausting — and coming back every day to re-check was even worse. I wanted a smarter way: set a departure and return date range, fire off all combinations at once, and get results ranked by price immediately. And when I found a good route, I didn't want to keep checking — I wanted it to just tell me every week.\n\nThis project was built AI-first using Claude Code, which accelerated architecture decisions, API design, database schema, and the email pipeline. The app is built on Next.js 14 (App Router) with TypeScript, uses the Duffel Air API for real-time flight pricing, and Prisma with Neon PostgreSQL to persist subscriptions. Every Monday, a Vercel cron job triggers the alert pipeline — Resend delivers styled weekly digest emails to all active subscribers, each containing a secure one-click unsubscribe link.\n\nThe search engine scans up to 50 date combinations concurrently, with results filterable to direct-only flights and sortable by price, departure date, duration, or stops. Results can also be exported to CSV for offline analysis.",
-    tags: ["Next.js", "TypeScript", "Tailwind CSS", "Duffel Air API", "Prisma", "PostgreSQL", "Resend", "Claude Code", "AI-Assisted"],
+    title: "Fly Panner - Flexible Flight Search & Daily Price Alerts",
+    description: "Born from a personal frustration of manually checking flight prices day after day, Fly Panner lets you define a flexible date range, scans up to 50 date combinations in parallel using SerpAPI's Google Flights data, and lets you subscribe to daily email price alerts. Built AI-first with Claude Code, backed by PostgreSQL and Resend.",
+    longDescription: "Fly Panner started from a real problem: I was planning a trip and needed to find the cheapest flights, but manually browsing each date one by one was exhausting — and coming back every day to re-check was even worse. I wanted a smarter way: set a departure and return date range, fire off all combinations at once, and get results ranked by price immediately. And when I found a good route, I didn't want to keep checking — I wanted it to just tell me every day.\n\nThis project was built AI-first using Claude Code, which accelerated architecture decisions, API design, database schema, and the email pipeline. The app is built on Next.js 14 (App Router) with TypeScript, uses SerpAPI's Google Flights data for flight pricing, and Prisma with Neon PostgreSQL to persist subscriptions. Every day at 08:00 UTC, a Vercel cron job triggers the alert pipeline — Resend delivers styled price-alert emails to all active subscribers, each containing a secure one-click unsubscribe link.\n\nThe search engine scans up to 50 date combinations in parallel (4 concurrent workers), with results filterable to direct-only flights and sortable by price, departure date, duration, or stops. Results can also be exported to CSV for offline analysis.",
+    tags: ["Next.js", "TypeScript", "Tailwind CSS", "SerpAPI (Google Flights)", "Prisma", "PostgreSQL", "Resend", "Claude Code", "AI-Assisted"],
     imageUrl: "/Images/fly-planner-0.jpg",
     images: [
       {
@@ -106,12 +106,11 @@ export const projectsData: Record<string, ProjectDetail> = {
     liveUrl: "https://fly-panner.vercel.app",
     githubUrl: "https://github.com/renhotsai/fly-panner",
     features: [
-      "Flexible date range search — scans up to 50 departure and return date combinations concurrently",
-      "Grew to 200+ active users since launch",
-      "Weekly email price alerts — subscribe once, receive best fares every Monday via Resend",
+      "Flexible date range search — scans up to 50 departure and return date combinations in parallel (4 concurrent workers)",
+      "Daily email price alerts — subscribe once, receive the best fares every day via Resend",
       "One-click secure unsubscribe link included in every alert email",
       "PostgreSQL (Neon serverless) + Prisma ORM for subscription persistence",
-      "Vercel cron job triggers weekly alert pipeline automatically (Mondays at midnight UTC)",
+      "Vercel cron job triggers the alert pipeline automatically every day (08:00 UTC)",
       "Direct-only flight filter to show non-stop results exclusively",
       "One-way and round-trip itinerary support",
       "Results sortable by price, departure date, flight duration, or number of stops",
@@ -121,21 +120,21 @@ export const projectsData: Record<string, ProjectDetail> = {
     ],
     techStack: {
       frontend: ["Next.js 14", "TypeScript", "Tailwind CSS", "App Router"],
-      backend: ["Next.js API Routes", "Duffel Air API", "Vercel Cron Jobs"],
+      backend: ["Next.js API Routes", "SerpAPI (Google Flights)", "Vercel Cron Jobs"],
       database: ["PostgreSQL (Neon Serverless)", "Prisma 5 ORM"],
-      services: ["Duffel Air API (flight data)", "Resend (weekly email alerts)", "Claude Code (AI-assisted development)"],
+      services: ["SerpAPI Google Flights (flight data)", "Resend (daily email alerts)", "Claude Code (AI-assisted development)"],
       tools: ["Git", "npm", "Vercel"]
     },
     challenges: [
-      "Migrating from Amadeus to Duffel Air API — adapting to a new authentication model and flight offer response schema",
-      "Designing the weekly cron pipeline: Vercel cron → fetch best fares per subscription → batch Resend email delivery",
+      "Switching the flight data source from Duffel to SerpAPI's Google Flights data — SerpAPI needs exact dates, so each date range is expanded into individual date pairs",
+      "Designing the daily cron pipeline: Vercel cron → fetch best fares per subscription → Resend email delivery",
       "Generating secure, token-based one-click unsubscribe links without exposing user data",
-      "Managing up to 50 concurrent Duffel API requests per search while keeping latency acceptable",
+      "Running up to 50 flight searches per request through a 4-worker concurrency pool while keeping latency acceptable",
       "Setting up Prisma with Neon serverless PostgreSQL for both pooled and direct connections on Vercel",
       "Leveraging Claude Code to accelerate database schema design, API route architecture, and email template creation"
     ],
     learnings: [
-      "Duffel Air API — authentication, flight search endpoints, and offer response parsing",
+      "SerpAPI Google Flights — flight search requests and response parsing",
       "Prisma 5 ORM with Neon serverless PostgreSQL — schema design, migrations, and connection pooling on Vercel",
       "End-to-end subscription pipeline: database storage → Vercel cron trigger → Resend batch email delivery",
       "Secure unsubscribe token generation and validation in a serverless environment",
@@ -525,8 +524,8 @@ export const projectsData: Record<string, ProjectDetail> = {
     id: "ace-my-career",
     featured: true,
     title: "Ace My Career",
-    description: "Enterprise-scale job search platform built on AWS hybrid architecture combining serverless Lambda functions and containerized ECS services with AI-powered document processing.",
-    longDescription: "Ace My Career is a sophisticated cloud-native job search platform featuring a hybrid AWS architecture that combines serverless Lambda functions with containerized ECS services. The platform leverages Docker containers managed by ECS with Auto Scaling Groups, AWS Textract for AI-powered resume parsing, Amazon S3 for secure document storage, and RDS PostgreSQL for data persistence. The architecture includes VPC networking, CloudFront CDN for global content delivery, Route 53 for DNS management, and Application Load Balancers for traffic distribution, ensuring enterprise-grade scalability, security, and performance.",
+    description: "Job search platform built on an AWS hybrid architecture combining serverless Lambda functions and containerized ECS services with AI-powered document processing.",
+    longDescription: "Ace My Career is a cloud-native job search platform featuring a hybrid AWS architecture that combines serverless Lambda functions with containerized ECS services. The platform leverages Docker containers managed by ECS with Auto Scaling Groups, AWS Textract for AI-powered resume parsing, Amazon S3 for secure document storage, and RDS PostgreSQL for data persistence. The architecture includes VPC networking, CloudFront CDN for global content delivery, Route 53 for DNS management, and Application Load Balancers for traffic distribution.",
     tags: ["AWS ECS", "Docker", "AWS Lambda", "AWS Textract", "Hybrid Architecture"],
     imageUrl: "/Images/acemycareer-real-0.png",
     images: [
@@ -670,7 +669,7 @@ export const projectsData: Record<string, ProjectDetail> = {
     title: "BOS Stock Tracker",
     description: "A bilingual (English/Chinese) stock watchlist web app with AI-powered analysis, real-time price updates from Yahoo Finance, and price zone indicators to help investors identify Buy Zone, Fair Zone, and Overvalued conditions.",
     longDescription: "BOS Stock Tracker is a full-stack web application designed for value investors to track and analyze US stocks. Users can build a personal watchlist, and the AI automatically queries financial data to assign a confidence score and calculate fair entry and review price targets for each stock. The app supports bilingual UI (English and Chinese) and fetches live prices from Yahoo Finance every 20 minutes. Each stock is color-coded by price zone — green for Buy Zone (current ≤ fair entry), yellow for Fair Zone, and red for Overvalued — giving investors an at-a-glance assessment of market conditions. A high-confidence filter highlights stocks with scores ≥ 7.5. Users can add new stocks via an AI analysis pipeline that takes 15–30 seconds to query and evaluate all relevant financial data.",
-    tags: ["Next.js", "TypeScript", "Tailwind CSS", "Claude AI", "Yahoo Finance API", "AI-Assisted", "Bilingual"],
+    tags: ["Next.js", "TypeScript", "Tailwind CSS", "OpenAI API", "Yahoo Finance API", "AI-Assisted", "Bilingual"],
     imageUrl: "/Images/stock-review-0.jpg",
     images: [
       {
@@ -727,8 +726,8 @@ export const projectsData: Record<string, ProjectDetail> = {
     ],
     techStack: {
       frontend: ["Next.js", "TypeScript", "Tailwind CSS", "App Router"],
-      backend: ["Next.js API Routes", "Claude AI API", "Yahoo Finance API"],
-      services: ["Claude AI (stock analysis & scoring)", "Yahoo Finance (live price data)", "Vercel (deployment)"],
+      backend: ["Next.js API Routes", "OpenAI API", "Yahoo Finance API"],
+      services: ["OpenAI API (stock analysis & scoring)", "Yahoo Finance (live price data)", "Vercel (deployment)"],
       tools: ["Git", "npm", "Vercel"]
     },
     challenges: [
@@ -739,7 +738,7 @@ export const projectsData: Record<string, ProjectDetail> = {
       "Handling the async AI analysis flow with user-friendly loading states and timing feedback"
     ],
     learnings: [
-      "Claude AI API integration for structured financial data extraction and scoring",
+      "OpenAI API integration for structured financial data extraction and scoring",
       "Yahoo Finance API usage for real-time stock price retrieval",
       "Bilingual (i18n) UI patterns in Next.js without a dedicated i18n library",
       "Serverless deployment on Vercel with Next.js App Router and API routes",
