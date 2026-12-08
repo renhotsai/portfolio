@@ -7,7 +7,7 @@ export const experiences = [
 		badges: ["Inventory Management", "Cold Storage Operations", "Team Coordination"],
 		responsibilities: [
 			"Maintain inventory accuracy and product quality in a high-turnover cold storage environment, coordinating restocking with team leads.",
-			"Continuing to build personal engineering projects (TradingBot, Fly Panner) in parallel."
+			"Continuing to build personal engineering projects (Stock Review, Toronto Birthday Offers, TradingBot) in parallel."
 		]
 	},
 	{

@@ -670,7 +670,7 @@ export const projectsData: Record<string, ProjectDetail> = {
     title: "BOS Stock Tracker",
     description: "A bilingual (English/Chinese) stock watchlist web app with AI-powered analysis, real-time price updates from Yahoo Finance, and price zone indicators to help investors identify Buy Zone, Fair Zone, and Overvalued conditions.",
     longDescription: "BOS Stock Tracker is a full-stack web application designed for value investors to track and analyze US stocks. Users can build a personal watchlist, and the AI automatically queries financial data to assign a confidence score and calculate fair entry and review price targets for each stock. The app supports bilingual UI (English and Chinese) and fetches live prices from Yahoo Finance every 20 minutes. Each stock is color-coded by price zone — green for Buy Zone (current ≤ fair entry), yellow for Fair Zone, and red for Overvalued — giving investors an at-a-glance assessment of market conditions. A high-confidence filter highlights stocks with scores ≥ 7.5. Users can add new stocks via an AI analysis pipeline that takes 15–30 seconds to query and evaluate all relevant financial data.",
-    tags: ["Next.js", "TypeScript", "Tailwind CSS", "Claude AI", "Yahoo Finance API", "AI-Assisted", "Bilingual"],
+    tags: ["Next.js", "TypeScript", "Tailwind CSS", "OpenAI API", "Yahoo Finance API", "Stripe", "PostgreSQL (Neon)", "AI-Assisted", "Bilingual"],
     imageUrl: "/Images/stock-review-0.jpg",
     images: [
       {
@@ -723,12 +723,16 @@ export const projectsData: Record<string, ProjectDetail> = {
       "Edit and delete stocks from the watchlist",
       "Detailed stock view page for each tracked company",
       "User authentication with secure login and registration",
+      "Three fair-value models (growth, dividend, asset) ported from the original Google Sheets system",
+      "Freemium subscriptions with Stripe checkout, customer portal, and webhooks",
+      "Market-hours price alerts: a secret-protected cron endpoint that fails closed, triggered every 30 minutes by GitHub Actions with Vercel Cron as backup, deduplicated per symbol over 24 hours and emailed via Resend",
       "Deployed on Vercel with serverless architecture"
     ],
     techStack: {
       frontend: ["Next.js", "TypeScript", "Tailwind CSS", "App Router"],
-      backend: ["Next.js API Routes", "Claude AI API", "Yahoo Finance API"],
-      services: ["Claude AI (stock analysis & scoring)", "Yahoo Finance (live price data)", "Vercel (deployment)"],
+      backend: ["Next.js API Routes", "OpenAI API", "Yahoo Finance API", "Financial Modeling Prep API", "NextAuth v5", "Stripe"],
+      database: ["PostgreSQL (Neon Serverless)"],
+      services: ["OpenAI (stock analysis & scoring)", "Yahoo Finance (live price data)", "Financial Modeling Prep (fundamentals)", "Stripe (subscriptions)", "Resend (price-alert email)", "Vercel (deployment & cron)", "GitHub Actions (market-hours scheduler)"],
       tools: ["Git", "npm", "Vercel"]
     },
     challenges: [
@@ -739,11 +743,77 @@ export const projectsData: Record<string, ProjectDetail> = {
       "Handling the async AI analysis flow with user-friendly loading states and timing feedback"
     ],
     learnings: [
-      "Claude AI API integration for structured financial data extraction and scoring",
+      "OpenAI API integration for structured financial data extraction and scoring",
+      "Stripe subscriptions with checkout, customer portal, and webhooks",
       "Yahoo Finance API usage for real-time stock price retrieval",
       "Bilingual (i18n) UI patterns in Next.js without a dedicated i18n library",
       "Serverless deployment on Vercel with Next.js App Router and API routes",
       "Designing investment-focused UX with clear data hierarchy and color-coded status indicators"
+    ]
+  },
+  "toronto-birthday-offers": {
+    id: "toronto-birthday-offers",
+    title: "Toronto Birthday Offers - Community Map of Birthday Freebies",
+    description: "A bilingual (English/Chinese) community map of birthday freebies across the GTA, with list and map views, shareable filters, and a verification status on every offer.",
+    longDescription: "Toronto Birthday Offers collects birthday freebies across the Greater Toronto Area and shows them as a list or on a map. Data is split into brands, offers, and store locations, so a chain's offer is written once and appears at every branch; branch locations are imported from OpenStreetMap with a re-runnable script.\n\nEvery offer must link to the official terms. New offers appear immediately as unverified, moderators mark them verified, and verified offers automatically fall back to \"needs re-check\" after six months. Signed-in users vote on whether an offer is still valid and can report stores that don't participate, have closed, or are in the wrong place. Moderators and admins work from an admin dashboard to verify, edit, hide, and merge duplicate offers.",
+    tags: ["Next.js", "TypeScript", "PostgreSQL (Neon)", "Drizzle ORM", "Better Auth", "Leaflet", "OpenStreetMap", "Vitest", "Bilingual"],
+    imageUrl: "/og-image.jpg",
+    githubUrl: "https://github.com/renhotsai/Toronto-Birthday-Offers",
+    features: [
+      "List and map views (Leaflet + OpenStreetMap) with filters for category, redemption window, no-membership offers, and nearest location",
+      "Filters encoded in the URL so any view can be shared",
+      "Nearest-location sorting computed in the browser with the Haversine formula",
+      "Brand / offer / store-location data model; re-runnable OpenStreetMap branch import",
+      "Hybrid verification: required official terms link, unverified by default, 6-month re-check expiry, community validity votes",
+      "Store reports (not participating, closed, wrong location) applied by moderators",
+      "Roles: user, moderator, admin, with Google and email magic-link sign-in via Better Auth",
+      "Admin dashboard to verify, edit, hide, and merge duplicate offers (votes carry over)",
+      "English / Chinese routes chosen from browser language or cookie; brand pages with SEO metadata, hreflang, and sitemap",
+      "PWA manifest for adding to the home screen"
+    ],
+    techStack: {
+      frontend: ["Next.js (App Router)", "React", "TypeScript", "Tailwind CSS", "Leaflet"],
+      backend: ["Next.js Server Actions & API Routes", "Better Auth"],
+      database: ["PostgreSQL (Neon Serverless)", "Drizzle ORM"],
+      services: ["OpenStreetMap (store locations)", "Resend (magic-link email)", "Vercel (deployment)"],
+      tools: ["Vitest", "GitHub Actions CI", "ESLint", "Git"]
+    },
+    challenges: [
+      "Modeling chain offers once while showing them at every branch location",
+      "Keeping community-submitted offers trustworthy without blocking new submissions",
+      "Running migrations and seeding safely as part of every Vercel build"
+    ],
+    learnings: [
+      "Drizzle ORM migrations and seeding on Neon serverless Postgres",
+      "Role-based access control with Better Auth",
+      "Bilingual routing and SEO (hreflang, sitemap) in the Next.js App Router",
+      "CI with type checking, linting, tests, and build on GitHub Actions"
+    ]
+  },
+  "playhard": {
+    id: "playhard",
+    title: "PlayHard - Reservation Website & Multi-Agent Claude Code Pipeline",
+    description: "A reservation website with a role-protected admin area, built alongside a four-stage Claude Code pipeline (planner, coder, tester, reviewer) that stops for human review before anything is committed.",
+    longDescription: "PlayHard is a reservation website built with Next.js and Prisma: visitors browse bookable sessions and make reservations, while staff manage sessions, banners, and announcements from an admin area protected by Better Auth roles (owner, employee, user).\n\nThe repository also ships a reusable four-stage Claude Code pipeline. A single slash command runs planner, coder, tester, and reviewer subagents in order; each stage hands off through files, and the pipeline never commits or merges, leaving the final decision to a human reviewer.",
+    tags: ["Next.js", "TypeScript", "Prisma", "Better Auth", "Claude Code", "AI Agents"],
+    imageUrl: "/og-image.jpg",
+    githubUrl: "https://github.com/renhotsai/playhard",
+    features: [
+      "Bookable sessions and reservations",
+      "Admin area for sessions, banners, and announcements",
+      "Role-based access with Better Auth (owner, employee, user)",
+      "Four Claude Code subagents (planner, coder, tester, reviewer) orchestrated by one slash command",
+      "File-based handoffs between stages; the pipeline stops for human review and never commits"
+    ],
+    techStack: {
+      frontend: ["Next.js", "React", "TypeScript"],
+      backend: ["Next.js API Routes", "Better Auth"],
+      database: ["Prisma"],
+      tools: ["Claude Code (subagents & slash commands)", "Git"]
+    },
+    learnings: [
+      "Designing multi-agent workflows with clear role boundaries (the tester cannot fix code, the reviewer is read-only)",
+      "Better Auth role-based access in Next.js"
     ]
   },
   "smartshop": {
