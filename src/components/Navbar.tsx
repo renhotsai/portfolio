@@ -22,6 +22,12 @@ const Navbar = () => {
               Projects
             </Link>
             <Link
+              href="/ai"
+              className="transition-colors hover:text-foreground/80 text-foreground/60"
+            >
+              AI Lab
+            </Link>
+            <Link
               href="/about"
               className="transition-colors hover:text-foreground/80 text-foreground/60"
             >
