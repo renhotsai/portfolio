@@ -1,6 +1,6 @@
 export const primarySkills = {
-	"Languages": ["TypeScript", "JavaScript", "C#", "SQL"],
-	"Frameworks & Backend": ["Node.js", "Express.js", "Nest.js", "Next.js", "React", "RESTful APIs"],
+	"Languages": ["TypeScript", "JavaScript", "C#", "SQL", "Swift", "Kotlin"],
+	"Frameworks & Backend": ["Node.js", "Express.js", "Nest.js", "Next.js", "React", "RESTful APIs", "Third-Party API Integration"],
 	"Database": ["MSSQL", "PostgreSQL", "MongoDB", "Prisma ORM"],
 	"Cloud & DevOps": ["AWS", "Docker", "Amazon ECS", "Amazon ECR", "Amazon RDS", "Amazon S3", "CloudFront", "AWS Lambda", "CI/CD", "Vercel"],
 	"AI & Developer Tools": ["Claude (Anthropic)", "Claude Code", "AI-Assisted Development", "Prompt Engineering"],
