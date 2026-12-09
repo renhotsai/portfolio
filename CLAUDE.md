@@ -98,3 +98,8 @@ The project uses Tailwind CSS v4 with:
 ## Known Issues/TODOs
 - Mobile menu implementation needed in `Navbar` component (`src/components/Navbar.tsx:34`)
 - Sample projects in `/projects` page use placeholder data and empty image URLs
+## Code review（PR 前審查）
+
+開 PR 或 merge 前，依照 `pr-review-gate` skill：用乾淨 context（subagent 或另一個 session，不是寫 code 的同一段對話）跑 `/code-review`，只處理正確性 bug 與安全性問題，不管風格；有發現就修完再審，直到沒有剩下問題。
+
+- 審查通過後由 Claude 自己 merge，並回報 Jeremy：PR 連結、抓到並修掉了什麼。
