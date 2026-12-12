@@ -15,7 +15,8 @@ export async function POST(request: NextRequest) {
 
   try {
     const resend = new Resend(process.env.RESEND_API_KEY); // built per request so `next build` works without the key
-    const { name, email, message } = await request.json();
+    const body = await request.json().catch(() => null);
+    const { name, email, message } = body ?? {};
 
     if (!name || !email || !message || typeof name !== 'string' || typeof email !== 'string' || typeof message !== 'string') {
       return done(400, { error: 'Name, email, and message are required' }, 'warn', 'contact validation failed');
@@ -36,14 +37,14 @@ export async function POST(request: NextRequest) {
       });
     }
 
+    // Owner already got the message; a failed confirmation must not make the visitor resubmit.
     const confirmation = await resend.emails.send({
       from: 'Jeremy Tsai <onboarding@resend.dev>',
       to: [email],
       subject: '✅ Message Received - Thank You for Contacting Me!',
       html: getConfirmationEmailTemplate({ name }),
-    });
+    }).catch((error) => ({ error: errorFields(error) }));
     if (confirmation.error) {
-      // Owner already got the message; don't make the visitor think it was lost.
       log('warn', 'resend confirmation failed', { route: '/api/contact', requestId, resendError: confirmation.error });
     }
 

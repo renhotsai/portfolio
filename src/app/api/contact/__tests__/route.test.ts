@@ -34,6 +34,14 @@ describe('POST /api/contact', () => {
     expect((await POST(req(ok))).status).toBe(500);
     expect(console.error).toHaveBeenCalled();
   });
+  it('400 on malformed JSON', async () => {
+    const bad = { json: async () => { throw new SyntaxError('x'); } } as unknown as Parameters<typeof POST>[0];
+    expect((await POST(bad)).status).toBe(400);
+  });
+  it('200 when only the confirmation email throws', async () => {
+    send.mockResolvedValueOnce({ data: { id: '1' }, error: null }).mockRejectedValueOnce(new Error('net'));
+    expect((await POST(req(ok))).status).toBe(200);
+  });
   it('500 on thrown exception, logs stack', async () => {
     send.mockRejectedValue(new Error('net'));
     expect((await POST(req(ok))).status).toBe(500);
