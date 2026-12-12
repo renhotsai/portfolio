@@ -1,3 +1,5 @@
+import { escapeHtml } from './html';
+
 interface ContactEmailData {
   name: string;
   email: string;
@@ -167,11 +169,11 @@ export const getContactEmailTemplate = ({ name, email, message }: ContactEmailDa
             <div class="info-card">
               <div class="sender-info">
                 <div class="avatar">
-                  ${name.charAt(0).toUpperCase()}
+                  ${escapeHtml(name.charAt(0).toUpperCase())}
                 </div>
                 <div class="sender-details">
-                  <h3>${name}</h3>
-                  <a href="mailto:${email}">${email}</a>
+                  <h3>${escapeHtml(name)}</h3>
+                  <a href="mailto:${escapeHtml(email)}">${escapeHtml(email)}</a>
                 </div>
               </div>
             </div>
@@ -186,7 +188,7 @@ export const getContactEmailTemplate = ({ name, email, message }: ContactEmailDa
               </svg>
               Message Content
             </div>
-            <div class="message-content">${message}</div>
+            <div class="message-content">${escapeHtml(message)}</div>
           </div>
         </div>
         
@@ -339,7 +341,7 @@ export const getConfirmationEmailTemplate = ({ name }: { name: string }) => {
         </div>
         
         <div class="content">
-          <div class="greeting">Hi ${name}! 
+          <div class="greeting">Hi ${escapeHtml(name)}! 
             <span style="font-size: 20px; margin-left: 8px;">👋</span>
           </div>
           
