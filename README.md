@@ -4,7 +4,7 @@ A modern, responsive portfolio website showcasing my work as a Backend Engineer 
 
 ## About
 
-This portfolio highlights my 5+ years of coding experience, including 3+ years of professional backend engineering and payment systems integration. I specialize in building robust web applications, RESTful APIs, and scalable backend systems using modern technologies.
+Portfolio of a Backend Engineer and Full-Stack Developer: projects, experience, skills, an AI Lab page and a contact form.
 
 ## Features
 
@@ -17,7 +17,7 @@ This portfolio highlights my 5+ years of coding experience, including 3+ years o
 
 ## Tech Stack
 
-- **Framework**: Next.js 15 with App Router
+- **Framework**: Next.js 16 with App Router
 - **Language**: TypeScript
 - **Styling**: Tailwind CSS v4
 - **UI Components**: shadcn/ui
@@ -25,32 +25,9 @@ This portfolio highlights my 5+ years of coding experience, including 3+ years o
 - **Icons**: Lucide React
 - **Build Tool**: Turbopack
 
-## Projects Showcase
+## Content
 
-This portfolio features 8 comprehensive projects including:
-
-- **Ace My Career**: Job search platform with AWS hybrid architecture
-- **Festival**: Event management platform with ticket booking system
-- **BookBond**: Social platform for book enthusiasts built with React Native
-- **Car Rent Application**: Mobile app with Firebase integration
-- **Online Store**: iOS e-commerce application built with Swift
-- **Restaurant App**: Management and ordering system with JavaScript
-- **Housing Rental App**: Android platform built with Kotlin
-- **HandyCourse**: Educational iOS platform with progress tracking
-
-## Professional Experience
-
-- **Backend Engineer** at Collaborate Technology (2021-2023)
-- **Software Engineer** at Harmonation Inc. (2020-2021)
-- Currently pursuing **Cloud Computing Technologies** at George Brown College
-
-## Core Skills
-
-- **Backend & APIs**: C#, Node.js, RESTful APIs, Payment Systems
-- **Web Development**: Next.js, React, TypeScript, JavaScript
-- **Mobile Development**: React Native, Swift, Kotlin, iOS/Android
-- **Cloud & DevOps**: AWS, Azure, Docker, ECS, Lambda
-- **Databases**: PostgreSQL, MongoDB, MSSQL, Firebase
+Projects, experience, skills and certificates live in `src/data/` (the single source of truth); edit them there, not in this README.
 
 ## Getting Started
 
@@ -86,6 +63,7 @@ npm run dev      # Start development server with Turbopack
 npm run build    # Build for production
 npm start        # Start production server
 npm run lint     # Run ESLint
+npm test         # Run Vitest
 ```
 
 ## Project Structure
@@ -93,15 +71,19 @@ npm run lint     # Run ESLint
 ```
 src/
 ├── app/
-│   ├── about/           # About page with experience and education
+│   ├── about/           # About, experience, education, skills, certificates, pipeline
+│   ├── ai/              # AI Lab
+│   ├── api/contact/     # Contact form endpoint
 │   ├── projects/        # Projects showcase and detail pages
-│   ├── contact/         # Contact information
+│   ├── contact/         # Contact page
 │   └── globals.css      # Global styles and theme configuration
 ├── components/
 │   ├── ui/             # shadcn/ui components
 │   ├── Navbar.tsx      # Navigation component
+│   ├── MobileSidebar.tsx # Mobile menu
 │   ├── ProjectCard.tsx # Project display component
 │   └── MotionWrap.tsx  # Animation wrapper component
+├── data/               # Projects, experience, skills, certificates content
 └── lib/
     └── utils.ts        # Utility functions
 ```

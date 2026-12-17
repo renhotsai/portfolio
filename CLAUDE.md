@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-This is Jeremy's personal portfolio website built with Next.js 15, React 19, TypeScript, and Tailwind CSS. The project uses the new Next.js App Router and follows modern React patterns with animations powered by Framer Motion.
+This is Jeremy's personal portfolio website built with Next.js 16, React 19, TypeScript, and Tailwind CSS. The project uses the new Next.js App Router and follows modern React patterns with animations powered by Framer Motion.
 
 ## Development Commands
 
@@ -20,6 +20,9 @@ npm start
 
 # Run ESLint
 npm run lint
+
+# Run tests (Vitest)
+npm test
 ```
 
 The development server runs on http://localhost:3000 and uses Turbopack for faster builds.
@@ -27,14 +30,14 @@ The development server runs on http://localhost:3000 and uses Turbopack for fast
 ## Architecture
 
 ### Project Structure
-- **Working Directory**: `/Users/renhotsai/Desktop/portfolio/portfolio/` (note the nested portfolio directory)
+- **Working Directory**: repo root is the project root
 - **App Router**: Uses Next.js 13+ App Router pattern (`src/app/`)
 - **Component Organization**: Reusable components in `src/components/`, UI primitives in `src/components/ui/`
 - **Styling**: Tailwind CSS v4 with CSS variables and shadcn/ui components
 - **Animations**: Framer Motion with custom `MotionWrap` component for consistent animations
 
 ### Key Technologies
-- **Next.js 15** with App Router and Turbopack
+- **Next.js 16** with App Router and Turbopack
 - **React 19** with TypeScript
 - **Tailwind CSS v4** with new inline theme configuration
 - **shadcn/ui** components (configured in `components.json`)
@@ -44,16 +47,17 @@ The development server runs on http://localhost:3000 and uses Turbopack for fast
 ### Component Architecture
 
 #### Core Components
-- **`Navbar`**: Sticky header with navigation links (has TODO for mobile menu)
+- **`Navbar`**: Sticky header with navigation links; `MobileSidebar` is the mobile menu
 - **`ProjectCard`**: Reusable card component for displaying projects with optional GitHub/live demo links
 - **`MotionWrap`**: Custom wrapper for Framer Motion animations with consistent entrance effects
 - **UI Components**: Located in `src/components/ui/` following shadcn/ui patterns
 
 #### Pages Structure
 - **Home** (`/`): Landing page with hero section and CTA buttons
-- **Projects** (`/projects`): Grid layout showcasing sample projects
-- **About** (`/about`): About page (structure exists)
-- **Contact** (`/contact`): Contact page (structure exists)
+- **Projects** (`/projects`): Grid of projects from `src/data/projects.ts`, with detail pages at `/projects/[projectId]`
+- **About** (`/about`): Experience, education, skills, certificates and pipeline subpages
+- **AI Lab** (`/ai`): Claude artifact showcase
+- **Contact** (`/contact`): Contact form posting to `/api/contact`
 
 ### Styling System
 
@@ -95,9 +99,10 @@ The project uses Tailwind CSS v4 with:
 - Pages use App Router structure in `src/app/`
 - Utility functions in `src/lib/`
 
-## Known Issues/TODOs
-- Mobile menu implementation needed in `Navbar` component (`src/components/Navbar.tsx:34`)
-- Sample projects in `/projects` page use placeholder data and empty image URLs
+## Docs upkeep
+
+When a PR changes behavior mentioned in this file or README.md, update them in the same PR so they do not go stale.
+
 ## Code review（PR 前審查）
 
 開 PR 或 merge 前，依照 `pr-review-gate` skill：用乾淨 context（subagent 或另一個 session，不是寫 code 的同一段對話）跑 `/code-review`，只處理正確性 bug 與安全性問題，不管風格；有發現就修完再審，直到沒有剩下問題。
