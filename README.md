@@ -9,7 +9,6 @@ Portfolio of a Backend Engineer and Full-Stack Developer: projects, experience, 
 ## Features
 
 - **Responsive Design**: Optimized for all devices and screen sizes
-- **Interactive Projects Carousel**: Auto-rotating showcase with manual navigation
 - **Project Detail Pages**: Comprehensive project information with multi-image galleries
 - **Skills & Experience**: Detailed breakdown of technical skills and professional experience
 - **Modern UI**: Built with shadcn/ui components and Tailwind CSS
@@ -89,12 +88,6 @@ src/
 ```
 
 ## Key Features Implementation
-
-### Auto-Rotating Projects Carousel
-- 4-second interval auto-rotation
-- Manual navigation support
-- Focus preservation with URL parameters
-- Smooth animations and transitions
 
 ### Project Detail Pages
 - Dynamic routing with `[projectId]`
