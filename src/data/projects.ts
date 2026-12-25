@@ -144,6 +144,55 @@ export const projectsData: Record<string, ProjectDetail> = {
       "Client-side CSV generation for data export without a dedicated backend endpoint"
     ]
   },
+  "type-run": {
+    id: "type-run",
+    title: "Type Run - 3D Typing Runner Game",
+    description: "A browser typing game: type the letter on the next floor tile to run across 3D rooftops, jumping ditches, sliding under bars and climbing walls. Every run is a new seeded map, with article-typing difficulties and server-verified leaderboards.",
+    longDescription: "Type Run is a typing runner for the desktop browser. You type the single letter on the next floor tile to move one step forward, left or right, while dodging holes and crossing obstacles that have keys of their own: Space jumps a ditch, comma slides under a low bar, period climbs a wall. Every run is generated from a seed, and the finish screen links to that exact map so it can be shared.\n\nEasy mode is a race or a 60-second score run on random maps. Normal, Hard and Expert make you type an everyday English article of about 15, 40 or 80 words, with typos shown in red at the end. A short tutorial introduces each obstacle once.\n\nThe game rules are pure TypeScript with no knowledge of the picture; a separate three.js renderer shows them in 3D from behind the runner, so animations never hold up typing. Leaderboards are verified on the server: a run takes its map from a signed one-use ticket, the client posts the keys and their times rather than a result, and the server replays them with the same game code before ranking. It runs on Vercel Functions and a Neon Postgres database.",
+    tags: ["TypeScript", "three.js", "Vite", "Vercel Functions", "PostgreSQL", "Vitest", "Game Development"],
+    imageUrl: "/Images/type-run-0.jpg",
+    images: [
+      {
+        url: "/Images/type-run-0.jpg",
+        title: "Rooftop Run",
+        description: "Typing the letters on the highlighted tiles to run forward, with the timer, penalty, progress and falls shown above the track"
+      },
+      {
+        url: "/Images/type-run-1.jpg",
+        title: "Crossing Obstacles",
+        description: "Hurdles and holes on the course; hurdles are jumped by typing their letter twice within half a second"
+      }
+    ],
+    liveUrl: "https://type-run-eight.vercel.app",
+    githubUrl: "https://github.com/renhotsai/Type-Run",
+    features: [
+      "Every run is a new map generated from a seed, with a link to share that exact map",
+      "Easy mode in two flavors: Race to the finish, or Score for 60 seconds on an endless map",
+      "Normal, Hard and Expert modes where you type an English article (about 15, 40 or 80 words), with typos listed at the end",
+      "Six obstacle types, three of them with their own key (Space, comma, period)",
+      "Race time adds half a second per mistake; Score mode uses a combo multiplier up to ×2",
+      "Leaderboards per article and for Easy Score, with no account needed",
+      "Server-side replay of posted keys using the same game code, so made-up results are rejected",
+      "Interactive tutorial, plus music and sounds generated with Web Audio and no sound files for effects",
+      "Unit tests run in Vercel before every build, so a failing test blocks the deploy"
+    ],
+    techStack: {
+      frontend: ["TypeScript", "three.js", "Vite", "Web Audio API"],
+      backend: ["Vercel Functions", "Signed one-use run tickets"],
+      database: ["PostgreSQL (Neon Serverless)"],
+      tools: ["Vitest", "PGlite (database tests)", "Git", "Vercel"]
+    },
+    challenges: [
+      "Keeping the game rules independent from the 3D picture so animations never block typing",
+      "Verifying leaderboard runs by replaying the posted keys on the server with the same code the browser runs",
+      "Generating seeded maps that stay reachable, with enough room to land after each crossing"
+    ],
+    learnings: [
+      "Separating pure game logic from a three.js renderer",
+      "Server-side replay and signed tickets as an anti-cheat approach that needs no accounts",
+      "Procedural generation from a seed, so a shared link reproduces the same map"
+    ]
+  },
   "car-rent": {
     id: "car-rent",
     title: "RentEV - Electric Vehicle Rental Platform",
