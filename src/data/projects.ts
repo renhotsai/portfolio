@@ -160,7 +160,7 @@ export const projectsData: Record<string, ProjectDetail> = {
       {
         url: "/Images/type-run-1.jpg",
         title: "Crossing Obstacles",
-        description: "Hurdles and holes on the course; hurdles are jumped by typing their letter twice within half a second"
+        description: "Hurdles and holes on the course; hurdles are jumped by typing their letter and the one behind it within half a second"
       }
     ],
     liveUrl: "https://type-run-eight.vercel.app",
@@ -173,7 +173,7 @@ export const projectsData: Record<string, ProjectDetail> = {
       "Race time adds half a second per mistake; Score mode uses a combo multiplier up to ×2",
       "Leaderboards per article and for Easy Score, with no account needed",
       "Server-side replay of posted keys using the same game code, so made-up results are rejected",
-      "Interactive tutorial, plus music and sounds generated with Web Audio and no sound files for effects",
+      "Interactive tutorial, sound effects generated with Web Audio (no sound files), and a background music track",
       "Unit tests run in Vercel before every build, so a failing test blocks the deploy"
     ],
     techStack: {
