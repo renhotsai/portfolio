@@ -18,7 +18,7 @@ const AboutHero = () => {
 					Azure and hands-on experience in Docker containerization, PostgreSQL/MSSQL optimization, and production deployment. Experienced in Agile/Scrum environments. Legally entitled to work in Canada — currently targeting Backend or Full-Stack
 					Engineering roles in the Greater Toronto Area.
 				</p>
-				<a href="/resume/Jeremy_Tsai_202612.pdf" download="Jeremy_Tsai_202612.pdf">
+				<a href="/resume/Jeremy_Tsai_202701.pdf" download="Jeremy_Tsai_202701.pdf">
 					<Button>Download Resume</Button>
 				</a>
 			</div>
