@@ -42,7 +42,7 @@ const Navbar = () => {
           </nav>
         </div>
         <div className="hidden md:flex ml-auto">
-          <a href="/resume/Jeremy_Tsai_202612.pdf" download="Jeremy_Tsai_202612.pdf">
+          <a href="/resume/Jeremy_Tsai_202701.pdf" download="Jeremy_Tsai_202701.pdf">
             <Button size="sm" variant="outline">
               Resume
             </Button>

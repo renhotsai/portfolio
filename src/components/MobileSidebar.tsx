@@ -208,8 +208,8 @@ const MobileSidebar = () => {
 
               {/* Resume Download */}
               <a
-                href="/resume/Jeremy_Tsai_202612.pdf"
-                download="Jeremy_Tsai_202612.pdf"
+                href="/resume/Jeremy_Tsai_202701.pdf"
+                download="Jeremy_Tsai_202701.pdf"
                 onClick={closeSidebar}
                 className="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors hover:bg-muted/50 text-muted-foreground hover:text-foreground"
               >

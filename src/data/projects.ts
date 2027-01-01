@@ -34,8 +34,8 @@ export const projectsData: Record<string, ProjectDetail> = {
     id: "trading-bot",
     featured: true,
     title: "TradingBot - Automated Multi-Strategy Trading System",
-    description: "An automated trading system for Alpaca Markets that runs three strategies — mean reversion, momentum breakout, and trend following — across equities, crypto, and commodities, with ATR-based risk management and a live monitoring dashboard, all running entirely on free cloud services.",
-    longDescription: "TradingBot is a fully automated trading system built to run entirely on free cloud infrastructure — no dedicated server required. Instead of a traditional long-running bot process, it uses a stateless, serverless architecture: cron-job.org calls a Next.js API route every minute, which reads state from Neon PostgreSQL, evaluates trading signals on newly closed bars, applies risk rules, executes orders through the Alpaca Markets API, and writes updated positions back to the database. A distributed lock prevents concurrent execution conflicts between overlapping cron ticks.\n\nThe bot trades five instruments (SPY, QQQ, BTC/USD, GLD, USO) using three distinct strategies matched to each asset class: mean reversion for equities, momentum breakout for crypto, and trend following for commodities. Risk management is central to the design — position sizing is ATR-based so a 1-ATR adverse move equals exactly 1% of account equity, every trade carries a hard stop at 1 ATR from entry, and trailing stops (2-3× ATR) ratchet from the best price. Correlation filters, market-hour restrictions for equities, and exponential backoff retry logic add further safeguards.\n\nA read-only dashboard built with React and Recharts refreshes every 15 seconds, displaying the equity curve, P&L metrics, open positions with unrealized gains and losses, and full trade history, with CSV exports for trade logs and daily performance summaries. The default configuration targets Alpaca's paper trading API for safe testing before any live deployment.",
+    description: "An automated trading system for Alpaca Markets that now runs a daily 12-month momentum strategy on SPY, QQQ, GLD, and BTC/USD (with earlier mean-reversion, momentum-breakout, and trend-following strategies kept in the codebase), with ATR-based risk management and a live monitoring dashboard, all running entirely on free cloud services.",
+    longDescription: "TradingBot is a fully automated trading system built to run entirely on free cloud infrastructure — no dedicated server required. Instead of a traditional long-running bot process, it uses a stateless, serverless architecture: a Cloudflare Worker cron calls a Next.js API route every minute (every 15 minutes outside NYSE hours), which reads state from Neon PostgreSQL, evaluates trading signals on newly closed bars, applies risk rules, executes orders through the Alpaca Markets API, and writes updated positions back to the database. A distributed lock prevents concurrent execution conflicts between overlapping cron ticks.\n\nThe bot now trades four instruments (SPY, QQQ, GLD, BTC/USD) with a daily 12-month momentum strategy; the earlier mean-reversion, momentum-breakout, and trend-following strategies remain in the codebase and backtest script. Risk management is central to the design — position sizing is ATR-based so a 1-ATR adverse move equals exactly 1% of account equity, every trade carries a hard stop, and trailing stops ratchet from the best price. Correlation filters, market-hour restrictions for equities, and exponential backoff retry logic add further safeguards.\n\nA read-only dashboard built with React and Recharts refreshes every 15 seconds, displaying the equity curve, P&L metrics, open positions with unrealized gains and losses, and full trade history, with CSV exports for trade logs and daily performance summaries. The default configuration targets Alpaca's paper trading API for safe testing before any live deployment.",
     tags: ["Next.js", "TypeScript", "Alpaca API", "Algorithmic Trading", "PostgreSQL", "Drizzle ORM", "Serverless", "Recharts"],
     imageUrl: "/Images/trading-bot-0.svg",
     images: [
@@ -48,25 +48,25 @@ export const projectsData: Record<string, ProjectDetail> = {
     liveUrl: "https://trading-bot-weld-phi.vercel.app",
     githubUrl: "https://github.com/renhotsai/TradingBot",
     features: [
-      "Three trading strategies matched to asset classes — mean reversion (equities), momentum breakout (crypto), trend following (commodities)",
-      "Trades five instruments: SPY, QQQ, BTC/USD, GLD, and USO via the Alpaca Markets API",
+      "Daily 12-month momentum strategy: long while the last close is above the close 12 months earlier, otherwise flat, with a wide ATR disaster stop",
+      "Trades four instruments: SPY, QQQ, GLD, and BTC/USD via the Alpaca Markets API; the earlier mean-reversion, momentum-breakout, and trend-following strategies remain in the codebase, with a backtest script that supports slippage and per-symbol caps",
       "Stateless, idempotent serverless architecture — cron tick every minute reads state, evaluates signals, and writes back to Postgres",
       "ATR-based position sizing — a 1-ATR adverse move equals exactly 1% of account equity",
-      "Hard stop at 1 ATR from entry plus trailing stops (2-3× ATR) that ratchet from best price",
+      "Hard stops and trailing stops that ratchet from the best price, sized by ATR",
       "Distributed lock to prevent concurrent execution conflicts between cron ticks",
       "Correlation filters and market-hour restrictions for equity trades",
       "Exponential backoff retry logic for resilient API communication",
       "Read-only monitoring dashboard refreshing every 15 seconds with equity curve, P&L, open positions, and trade history",
       "CSV export of detailed trade logs and daily performance summaries",
       "Secured cron endpoint requiring a Bearer token in request headers",
-      "Runs entirely on free-tier services — Vercel Hobby, Neon PostgreSQL, and cron-job.org",
+      "Runs entirely on free-tier services — Vercel Hobby, Neon PostgreSQL, and a Cloudflare Worker scheduler whose health check opens and closes a GitHub issue when the bot stops responding",
       "Defaults to Alpaca paper trading for safe testing before live deployment"
     ],
     techStack: {
       frontend: ["Next.js", "React", "TypeScript", "Recharts"],
-      backend: ["Next.js API Routes", "Alpaca Markets API", "cron-job.org Scheduler"],
+      backend: ["Next.js API Routes", "Alpaca Markets API", "Cloudflare Workers Scheduler"],
       database: ["PostgreSQL (Neon Serverless)", "Drizzle ORM"],
-      services: ["Alpaca Markets (brokerage & market data)", "Vercel (serverless hosting)", "Neon (database)", "cron-job.org (scheduling)"],
+      services: ["Alpaca Markets (brokerage & market data)", "Vercel (serverless hosting)", "Neon (database)", "Cloudflare Workers (scheduling, health check)"],
       tools: ["Vitest", "Git", "npm", "Vercel"]
     },
     challenges: [
@@ -74,7 +74,7 @@ export const projectsData: Record<string, ProjectDetail> = {
       "Implementing a distributed lock in Postgres to prevent overlapping cron ticks from executing duplicate orders",
       "Building ATR-based position sizing and trailing stop logic that keeps every trade's risk at exactly 1% of account equity",
       "Coordinating three different strategies across asset classes with different market hours and data characteristics",
-      "Keeping the entire system within free-tier limits of Vercel Hobby, Neon, and cron-job.org",
+      "Keeping the entire system within free-tier limits of Vercel Hobby, Neon, and Cloudflare Workers",
       "Securing the cron endpoint with Bearer token authentication while keeping the dashboard strictly read-only"
     ],
     learnings: [
@@ -775,6 +775,8 @@ export const projectsData: Record<string, ProjectDetail> = {
       "Three fair-value models (growth, dividend, asset) ported from the original Google Sheets system",
       "Freemium subscriptions with Stripe checkout, customer portal, and webhooks",
       "Market-hours price alerts: a secret-protected cron endpoint that fails closed, triggered every 30 minutes by GitHub Actions with Vercel Cron as backup, deduplicated per symbol over 24 hours and emailed via Resend",
+      "Structured JSON logging for backend errors with redaction of sensitive fields, and CI that runs the tests and build",
+      "Pro access kept during Stripe's past-due retry period, with a payment-failed banner",
       "Deployed on Vercel with serverless architecture"
     ],
     techStack: {
@@ -813,10 +815,10 @@ export const projectsData: Record<string, ProjectDetail> = {
       "Filters encoded in the URL so any view can be shared",
       "Nearest-location sorting computed in the browser with the Haversine formula",
       "Brand / offer / store-location data model; re-runnable OpenStreetMap branch import",
-      "Hybrid verification: required official terms link, unverified by default, 6-month re-check expiry, community validity votes",
+      "Hybrid verification: required official terms link, unverified by default, 6-month re-check expiry, anyone can report an offer as expired",
       "Store reports (not participating, closed, wrong location) applied by moderators",
-      "Roles: user, moderator, admin, with Google and email magic-link sign-in via Better Auth",
-      "Admin dashboard to verify, edit, hide, and merge duplicate offers (votes carry over)",
+      "Submissions open to visitors without sign-in; sign-in restricted to invited staff (Google and email magic-link via Better Auth), with an admin invite page and a contact form",
+      "Admin dashboard to verify, edit, hide, and merge duplicate offers",
       "English / Chinese routes chosen from browser language or cookie; brand pages with SEO metadata, hreflang, and sitemap",
       "PWA manifest for adding to the home screen"
     ],
@@ -834,7 +836,7 @@ export const projectsData: Record<string, ProjectDetail> = {
     ],
     learnings: [
       "Drizzle ORM migrations and seeding on Neon serverless Postgres",
-      "Role-based access control with Better Auth",
+      "Invite-only staff sign-in and admin tooling with Better Auth",
       "Bilingual routing and SEO (hreflang, sitemap) in the Next.js App Router",
       "CI with type checking, linting, tests, and build on GitHub Actions"
     ]
